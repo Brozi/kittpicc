@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # kittpicc installer
+# Recommended: clone to ~/.local/share/kittpicc and run from there.
 # Creates ~/.config/kittpicc/, symlinks scripts, copies example config.
 
 set -e

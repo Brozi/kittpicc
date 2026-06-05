@@ -15,12 +15,13 @@ An fzf-based session picker for [kitty](https://sw.kovidgoyal.net/kitty/). Launc
 ## Installation
 
 ```bash
-git clone https://github.com/patm66/kittpicc.git ~/Projects/kittpicc
-cd ~/Projects/kittpicc
-bash install.sh
+git clone https://github.com/patm66/kittpicc.git ~/.local/share/kittpicc
+bash ~/.local/share/kittpicc/install.sh
 ```
 
-`install.sh` creates `~/.config/kittpicc/`, symlinks the scripts, copies the session template, and seeds a `kittpicc.toml` from the example.
+`install.sh` creates `~/.config/kittpicc/`, symlinks the scripts from `~/.local/share/kittpicc/scripts/`, copies the session template, and seeds a `kittpicc.toml` from the example.
+
+> **Developers:** clone to `~/Projects/kittpicc` instead — `install.sh` works from any location.
 
 Then add to `~/.config/kitty/kitty.conf`:
 
