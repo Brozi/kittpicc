@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Toggles fzf into/out of "create new session" mode.
 # In create mode the query box doubles as a session name input.
-# Usage: kitpick-create-toggle.sh <mode-file>
+# Usage: kittpicc-create-toggle.sh <mode-file>
 
 MODE_FILE="$1"
 

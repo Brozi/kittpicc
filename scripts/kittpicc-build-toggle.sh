@@ -2,7 +2,7 @@
 # Toggles fzf into/out of "build session" mode.
 # In build mode the query box accepts a session name; Enter launches a fresh
 # kitty window with F1 pre-mapped to save the layout to the sessions folder.
-# Usage: kitpick-build-toggle.sh <mode-file>
+# Usage: kittpicc-build-toggle.sh <mode-file>
 
 MODE_FILE="$1"
 

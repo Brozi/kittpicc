@@ -2,8 +2,8 @@
 # Generates the fzf item list — used for initial display and reload after changes.
 
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KITPICK_DIR="${KITPICK_DIR:-$HOME/.config/kitpick}"
-SESSION_DIR="$KITPICK_DIR/sessions"
+KITTPICC_DIR="${KITTPICC_DIR:-$HOME/.config/kittpicc}"
+SESSION_DIR="$KITTPICC_DIR/sessions"
 
 GLYPH_CIRCLE=$(printf '\xef\x84\x91')
 GLYPH_CIRCLE_O=$(printf '\xef\x84\x8c')
@@ -14,7 +14,7 @@ find_window() { xdotool search --name "kitty-session-$1" 2>/dev/null | head -n1;
 
 declare -A NAMES
 while IFS=$'\t' read -r f n; do NAMES["$f"]="$n"; done \
-    < <("$SCRIPTS_DIR/kitpick-config.sh" list 2>/dev/null)
+    < <("$SCRIPTS_DIR/kittpicc-config.sh" list 2>/dev/null)
 
 active_items=()
 inactive_items=()

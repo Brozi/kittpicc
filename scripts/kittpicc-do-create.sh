@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Creates a new .kitty-session file from a template and opens it in nvim.
-# Usage: kitpick-do-create.sh <name> <session-dir>
+# Usage: kittpicc-do-create.sh <name> <session-dir>
 
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KITPICK_DIR="${KITPICK_DIR:-$HOME/.config/kitpick}"
-TEMPLATE="$KITPICK_DIR/templates/session.template"
+KITTPICC_DIR="${KITTPICC_DIR:-$HOME/.config/kittpicc}"
+TEMPLATE="$KITTPICC_DIR/templates/session.template"
 
 name="$1"
 SESSION_DIR="$2"
@@ -20,7 +20,7 @@ if [ -f "$TEMPLATE" ]; then
     cp "$TEMPLATE" "$session_file"
 else
     cat > "$session_file" << 'EOF'
-# kitpick-preview:
+# kittpicc-preview:
 
 cd ~
 
@@ -33,6 +33,6 @@ launch zsh
 EOF
 fi
 
-"$SCRIPTS_DIR/kitpick-config.sh" add "$name" "$display_name" "" "" 2>/dev/null
+"$SCRIPTS_DIR/kittpicc-config.sh" add "$name" "$display_name" "" "" 2>/dev/null
 
 kitty --detach --title "kitty-edit-$name" nvim "$session_file"

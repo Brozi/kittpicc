@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Resets confirmation state and updates the header on cursor focus change.
 # Shows "goto" for active sessions, "launch" for inactive ones.
-# Usage: kitpick-focus.sh <session-name> <confirm-file>
+# Usage: kittpicc-focus.sh <session-name> <confirm-file>
 
 session="$1"
 CONFIRM_FILE="$2"

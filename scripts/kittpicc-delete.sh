@@ -2,7 +2,7 @@
 # Handles session deletion with a two-step confirmation.
 # First ctrl-d: prompts for confirmation in the header.
 # Second ctrl-d on the same session: deletes the file and reloads the list.
-# Usage: kitpick-delete.sh <session-name> <session-dir> <confirm-file> <scripts-dir>
+# Usage: kittpicc-delete.sh <session-name> <session-dir> <confirm-file> <scripts-dir>
 
 session="$1"
 SESSION_DIR="$2"
@@ -21,9 +21,9 @@ confirmed=$(cat "$CONFIRM_FILE" 2>/dev/null)
 
 if [ "$confirmed" = "$session" ]; then
     rm -f "$SESSION_DIR/$session.kitty-session"
-    "$SCRIPTS_DIR/kitpick-config.sh" delete "$session" 2>/dev/null
+    "$SCRIPTS_DIR/kittpicc-config.sh" delete "$session" 2>/dev/null
     echo "" > "$CONFIRM_FILE"
-    echo "reload($SCRIPTS_DIR/kitpick-list.sh)+change-header($NORMAL_HEADER)"
+    echo "reload($SCRIPTS_DIR/kittpicc-list.sh)+change-header($NORMAL_HEADER)"
 else
     echo "$session" > "$CONFIRM_FILE"
     echo "change-header(confirm with C-d to delete"$'\n'"any other key to cancel)"

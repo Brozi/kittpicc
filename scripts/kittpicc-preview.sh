@@ -3,21 +3,21 @@
 # Called via fzf --preview; receives the session name as $1.
 #
 # File resolution order:
-#   1. "# kitpick-preview: <path>" comment in the session file (explicit override)
+#   1. "# kittpicc-preview: <path>" comment in the session file (explicit override)
 #   2. First nvim file from a direct launch line:  launch ... nvim [-flags] file
 #   3. First nvim file from a JSON array:  ["nvim", "file"]
 #   4. First nvim file from a JSON string: "nvim file"
 #   5. The session file itself as a fallback
 
-KITPICK_DIR="${KITPICK_DIR:-$HOME/.config/kitpick}"
-SESSION_DIR="$KITPICK_DIR/sessions"
+KITTPICC_DIR="${KITTPICC_DIR:-$HOME/.config/kittpicc}"
+SESSION_DIR="$KITTPICC_DIR/sessions"
 
 session="$1"
 session_file="$SESSION_DIR/$session.kitty-session"
 
 # 1. Explicit override via comment
-preview_file=$(grep -m1 '^# kitpick-preview:' "$session_file" 2>/dev/null \
-    | sed 's/^# kitpick-preview: *//')
+preview_file=$(grep -m1 '^# kittpicc-preview:' "$session_file" 2>/dev/null \
+    | sed 's/^# kittpicc-preview: *//')
 
 if [ -z "$preview_file" ]; then
     cwd=$(grep -m1 '^cd ' "$session_file" 2>/dev/null | awk '{print $2}')

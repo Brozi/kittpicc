@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Launches a fresh kitty window with F1 pre-mapped to save the layout as a
 # named session file. User sets up splits/tabs/programs, then presses F1.
-# Usage: kitpick-do-build.sh <name> <session-dir>
+# Usage: kittpicc-do-build.sh <name> <session-dir>
 
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -14,7 +14,7 @@ name=$(printf '%s' "$display_name" | tr ' ' '-' | tr -cd '[:alnum:]-_')
 session_file="$SESSION_DIR/$name.kitty-session"
 [ -f "$session_file" ] && exit 1
 
-"$SCRIPTS_DIR/kitpick-config.sh" add "$name" "$display_name" "" "" 2>/dev/null
+"$SCRIPTS_DIR/kittpicc-config.sh" add "$name" "$display_name" "" "" 2>/dev/null
 
 (
     last_mtime=""
@@ -27,7 +27,7 @@ session_file="$SESSION_DIR/$name.kitty-session"
         last_mtime="$current_mtime"
         sed -i -E "s|/[^' \"]+/(n?e?o?vim)\b|\1|g" "$session_file"
         sed -i "s/ '--title=[^']*'//g" "$session_file"
-        "$SCRIPTS_DIR/kitpick-config.sh" detect "$name" "$session_file"
+        "$SCRIPTS_DIR/kittpicc-config.sh" detect "$name" "$session_file"
     done
 ) &
 

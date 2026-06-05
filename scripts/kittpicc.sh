@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# kitpick — launch or focus a kitty session chosen via an fzf picker.
+# kittpicc — launch or focus a kitty session chosen via an fzf picker.
 
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KITPICK_DIR="${KITPICK_DIR:-$HOME/.config/kitpick}"
-SESSION_DIR="$KITPICK_DIR/sessions"
+KITTPICC_DIR="${KITTPICC_DIR:-$HOME/.config/kittpicc}"
+SESSION_DIR="$KITTPICC_DIR/sessions"
 
 GLYPH_CIRCLE=$(printf '\xef\x84\x91')    # U+F111 nf-fa-circle
 GLYPH_CIRCLE_O=$(printf '\xef\x84\x8c')  # U+F10C nf-fa-circle_o
@@ -12,10 +12,10 @@ ICON_INACTIVE=$'\033[2;37m'"${GLYPH_CIRCLE_O}"$'\033[0m'
 
 find_window() { xdotool search --name "kitty-session-$1" 2>/dev/null | head -n1; }
 
-# Load display names from kitpick.toml
+# Load display names from kittpicc.toml
 declare -A NAMES
 while IFS=$'\t' read -r f n; do NAMES["$f"]="$n"; done \
-    < <("$SCRIPTS_DIR/kitpick-config.sh" list 2>/dev/null)
+    < <("$SCRIPTS_DIR/kittpicc-config.sh" list 2>/dev/null)
 
 active_items=()
 inactive_items=()
@@ -33,9 +33,9 @@ done
 
 items=("${active_items[@]}" "${inactive_items[@]}")
 
-MODE_FILE=$(mktemp /tmp/kitpick-mode.XXXXXX)
+MODE_FILE=$(mktemp /tmp/kittpicc-mode.XXXXXX)
 echo preview > "$MODE_FILE"
-CONFIRM_FILE=$(mktemp /tmp/kitpick-confirm.XXXXXX)
+CONFIRM_FILE=$(mktemp /tmp/kittpicc-confirm.XXXXXX)
 trap "rm -f '$MODE_FILE' '$CONFIRM_FILE'" EXIT INT TERM
 
 selected=$(printf '%s\n' "${items[@]}" | \
@@ -47,17 +47,17 @@ selected=$(printf '%s\n' "${items[@]}" | \
         --color=header:italic \
         --input-label=" session filter " \
         --preview-label=" session preview " \
-        --preview "$SCRIPTS_DIR/kitpick-preview.sh {1}" \
+        --preview "$SCRIPTS_DIR/kittpicc-preview.sh {1}" \
         --preview-window 'right:60%' \
         --bind 'load:transform(echo "change-preview-window(right:$((FZF_COLUMNS-46)))")' \
         --bind 'resize:transform(echo "change-preview-window(right:$((FZF_COLUMNS-46)))")' \
         --bind 'ctrl-/:change-preview-window(down|hidden|)' \
-        --bind "ctrl-p:transform($SCRIPTS_DIR/kitpick-preview-toggle.sh '$MODE_FILE' '$SESSION_DIR')" \
-        --bind "ctrl-n:transform($SCRIPTS_DIR/kitpick-create-toggle.sh '$MODE_FILE')" \
-        --bind "ctrl-b:transform($SCRIPTS_DIR/kitpick-build-toggle.sh '$MODE_FILE')" \
-        --bind "ctrl-d:transform($SCRIPTS_DIR/kitpick-delete.sh {1} '$SESSION_DIR' '$CONFIRM_FILE' '$SCRIPTS_DIR')" \
-        --bind "focus:transform($SCRIPTS_DIR/kitpick-focus.sh {1} '$CONFIRM_FILE')" \
-        --bind "enter:transform($SCRIPTS_DIR/kitpick-enter.sh '$MODE_FILE' '$SESSION_DIR')")
+        --bind "ctrl-p:transform($SCRIPTS_DIR/kittpicc-preview-toggle.sh '$MODE_FILE' '$SESSION_DIR')" \
+        --bind "ctrl-n:transform($SCRIPTS_DIR/kittpicc-create-toggle.sh '$MODE_FILE')" \
+        --bind "ctrl-b:transform($SCRIPTS_DIR/kittpicc-build-toggle.sh '$MODE_FILE')" \
+        --bind "ctrl-d:transform($SCRIPTS_DIR/kittpicc-delete.sh {1} '$SESSION_DIR' '$CONFIRM_FILE' '$SCRIPTS_DIR')" \
+        --bind "focus:transform($SCRIPTS_DIR/kittpicc-focus.sh {1} '$CONFIRM_FILE')" \
+        --bind "enter:transform($SCRIPTS_DIR/kittpicc-enter.sh '$MODE_FILE' '$SESSION_DIR')")
 [ -z "$selected" ] && exit 0
 
 session_name="${selected%%$'\t'*}"
@@ -68,9 +68,9 @@ if [ -n "$win_id" ]; then
     xdotool windowactivate --sync "$win_id"
 else
     # Apply TOML settings (cwd + launch line) to session file before launch
-    cwd=$("$SCRIPTS_DIR/kitpick-config.sh" get "$session_name" cwd)
-    program=$("$SCRIPTS_DIR/kitpick-config.sh" get "$session_name" program)
-    args=$("$SCRIPTS_DIR/kitpick-config.sh" get "$session_name" args)
+    cwd=$("$SCRIPTS_DIR/kittpicc-config.sh" get "$session_name" cwd)
+    program=$("$SCRIPTS_DIR/kittpicc-config.sh" get "$session_name" program)
+    args=$("$SCRIPTS_DIR/kittpicc-config.sh" get "$session_name" args)
 
     if [ -n "$program" ]; then
         tmp=$(mktemp)

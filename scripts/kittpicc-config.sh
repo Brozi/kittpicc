@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# kitpick.toml reader/writer — all TOML operations for the session picker.
-# Usage: kitpick-config.sh <command> [args...]
+# kittpicc.toml reader/writer — all TOML operations for the session picker.
+# Usage: kittpicc-config.sh <command> [args...]
 #
 # Commands:
 #   list                              — print "file\tname" for every session
@@ -9,8 +9,8 @@
 #   delete <file>                     — remove a [[session]] block
 #   detect <file> <session-file>      — auto-populate TOML from a saved session file
 
-KITPICK_DIR="${KITPICK_DIR:-$HOME/.config/kitpick}"
-TOML="${KITPICK_TOML:-$KITPICK_DIR/kitpick.toml}"
+KITTPICC_DIR="${KITTPICC_DIR:-$HOME/.config/kittpicc}"
+TOML="${KITTPICC_TOML:-$KITTPICC_DIR/kittpicc.toml}"
 
 cmd="$1"; shift
 
@@ -144,7 +144,7 @@ detect)
     ;;
 
 *)
-    echo "kitpick-config.sh: unknown command '$cmd'" >&2
+    echo "kittpicc-config.sh: unknown command '$cmd'" >&2
     exit 1
     ;;
 

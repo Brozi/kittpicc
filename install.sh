@@ -1,32 +1,32 @@
 #!/usr/bin/env bash
-# kitpick installer
-# Creates ~/.config/kitpick/, symlinks scripts, copies example config.
+# kittpicc installer
+# Creates ~/.config/kittpicc/, symlinks scripts, copies example config.
 
 set -e
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KITPICK_DIR="${KITPICK_DIR:-$HOME/.config/kitpick}"
+KITTPICC_DIR="${KITTPICC_DIR:-$HOME/.config/kittpicc}"
 
-echo "Installing kitpick to $KITPICK_DIR ..."
+echo "Installing kittpicc to $KITTPICC_DIR ..."
 
-mkdir -p "$KITPICK_DIR/sessions"
-mkdir -p "$KITPICK_DIR/templates"
+mkdir -p "$KITTPICC_DIR/sessions"
+mkdir -p "$KITTPICC_DIR/templates"
 
 # Symlink scripts dir so updates to the repo are reflected immediately
-if [ -L "$KITPICK_DIR/scripts" ]; then
-    rm "$KITPICK_DIR/scripts"
+if [ -L "$KITTPICC_DIR/scripts" ]; then
+    rm "$KITTPICC_DIR/scripts"
 fi
-ln -s "$REPO_DIR/scripts" "$KITPICK_DIR/scripts"
+ln -s "$REPO_DIR/scripts" "$KITTPICC_DIR/scripts"
 
 # Copy template
-cp "$REPO_DIR/templates/session.template" "$KITPICK_DIR/templates/session.template"
+cp "$REPO_DIR/templates/session.template" "$KITTPICC_DIR/templates/session.template"
 
-# Create kitpick.toml if it doesn't exist
-if [ ! -f "$KITPICK_DIR/kitpick.toml" ]; then
-    cp "$REPO_DIR/kitpick.example.toml" "$KITPICK_DIR/kitpick.toml"
-    echo "Created $KITPICK_DIR/kitpick.toml from example — edit it to add your sessions."
+# Create kittpicc.toml if it doesn't exist
+if [ ! -f "$KITTPICC_DIR/kittpicc.toml" ]; then
+    cp "$REPO_DIR/kittpicc.example.toml" "$KITTPICC_DIR/kittpicc.toml"
+    echo "Created $KITTPICC_DIR/kittpicc.toml from example — edit it to add your sessions."
 else
-    echo "Skipped kitpick.toml (already exists)."
+    echo "Skipped kittpicc.toml (already exists)."
 fi
 
 # Make all scripts executable
