@@ -1,0 +1,10 @@
+# kitpick-preview:
+
+cd ~
+
+# ── Tabs & windows ────────────────────────────────────────────────────────────
+# new_tab <title>   — start a new tab
+# new_window        — add a window (pane) to the current tab
+
+launch zsh
+# launch nvim

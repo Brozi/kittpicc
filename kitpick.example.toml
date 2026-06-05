@@ -1,0 +1,13 @@
+[[session]]
+file = "my-project"
+name = "My Project"
+cwd = "~/Projects/my-project"
+program = "nvim"
+args = ["main.py"]
+
+[[session]]
+file = "shell-home"
+name = "Shell (home)"
+cwd = "~"
+program = "zsh"
+args = []
