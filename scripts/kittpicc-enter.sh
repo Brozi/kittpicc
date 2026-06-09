@@ -10,9 +10,7 @@ SESSION_DIR="$2"
 
 mode=$(cat "$MODE_FILE" 2>/dev/null)
 
-if [ "$mode" = create ]; then
-    echo "execute($SCRIPTS_DIR/kittpicc-do-create.sh {q} '$SESSION_DIR')+abort"
-elif [ "$mode" = build ]; then
+if [ "$mode" = build ]; then
     echo "execute($SCRIPTS_DIR/kittpicc-do-build.sh {q} '$SESSION_DIR')+abort"
 elif [ "$mode" = config ]; then
     echo "execute(kitty --detach nvim $SESSION_DIR/{1}.kitty-session)+abort"

@@ -8,6 +8,8 @@
 #   add <file> <name> [cwd] [program] [args...] — append a new [[session]] block
 #   delete <file>                     — remove a [[session]] block
 #   detect <file> <session-file>      — auto-populate TOML from a saved session file
+#   find_by_cwd <path>                — print file key whose cwd matches path
+#   picker <field>                    — print a field from the [picker] section
 
 KITTPICC_DIR="${KITTPICC_DIR:-$HOME/.config/kittpicc}"
 TOML="${KITTPICC_TOML:-$KITTPICC_DIR/kittpicc.toml}"
@@ -141,6 +143,37 @@ detect)
     fi
 
     "$0" add "$file" "$display_name" "$cwd" "$program" "${args_array[@]}"
+    ;;
+
+find_by_cwd)
+    target=$(printf '%s' "$1" | sed "s|^$HOME|~|" | sed 's|/*$||')
+    awk -v t="$target" '
+        /^\[\[session\]\]/ {
+            if (cwd == t) { print file; done=1; exit }
+            file=""; cwd=""
+        }
+        /^file = /    { match($0, /"([^"]*)"/, a); file=a[1] }
+        /^cwd = /     { match($0, /"([^"]*)"/, a); cwd=a[1] }
+        END { if (!done && cwd == t) print file }
+    ' "$TOML" 2>/dev/null
+    ;;
+
+picker)
+    field="$1"
+    awk -v f="$field" '
+        /^\[picker\]/ { in_z=1; next }
+        /^\[/ && !/^\[picker\]/ { in_z=0 }
+        in_z && /^extensions = / {
+            if (f=="extensions") {
+                match($0, /\[([^\]]*)\]/, a)
+                s=a[1]; gsub(/"/, "", s); gsub(/,[ \t]*/, " ", s)
+                gsub(/^[ \t]+|[ \t]+$/, "", s); print s; exit
+            }
+        }
+        in_z && /^maxdepth = / {
+            if (f=="maxdepth") { match($0, /= *([0-9]+)/, a); print a[1]; exit }
+        }
+    ' "$TOML" 2>/dev/null
     ;;
 
 *)

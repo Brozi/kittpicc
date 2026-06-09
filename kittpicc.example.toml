@@ -1,3 +1,7 @@
+[picker]
+extensions = ["py", "sh", "toml", "conf", "md", "lua", "js", "ts", "json", "yaml", "yml"]
+maxdepth = 3
+
 [[session]]
 file = "my-project"
 name = "My Project"

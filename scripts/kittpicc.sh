@@ -33,6 +33,8 @@ done
 
 items=("${active_items[@]}" "${inactive_items[@]}")
 
+export LAUNCH_CWD="$PWD"
+
 MODE_FILE=$(mktemp /tmp/kittpicc-mode.XXXXXX)
 echo preview > "$MODE_FILE"
 CONFIRM_FILE=$(mktemp /tmp/kittpicc-confirm.XXXXXX)
@@ -53,7 +55,7 @@ selected=$(printf '%s\n' "${items[@]}" | \
         --bind 'resize:transform(echo "change-preview-window(right:$((FZF_COLUMNS-46)))")' \
         --bind 'ctrl-/:change-preview-window(down|hidden|)' \
         --bind "ctrl-p:transform($SCRIPTS_DIR/kittpicc-preview-toggle.sh '$MODE_FILE' '$SESSION_DIR')" \
-        --bind "ctrl-n:transform($SCRIPTS_DIR/kittpicc-create-toggle.sh '$MODE_FILE')" \
+        --bind "ctrl-n:become($SCRIPTS_DIR/kittpicc-new-from-cwd.sh)" \
         --bind "ctrl-b:transform($SCRIPTS_DIR/kittpicc-build-toggle.sh '$MODE_FILE')" \
         --bind "ctrl-d:transform($SCRIPTS_DIR/kittpicc-delete.sh {1} '$SESSION_DIR' '$CONFIRM_FILE' '$SCRIPTS_DIR')" \
         --bind "focus:transform($SCRIPTS_DIR/kittpicc-focus.sh {1} '$CONFIRM_FILE')" \
