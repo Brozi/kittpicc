@@ -10,17 +10,25 @@ cwd="${cwd%/}"
 
 extensions=$("$SCRIPTS_DIR/kittpicc-config.sh" picker extensions)
 maxdepth=$("$SCRIPTS_DIR/kittpicc-config.sh" picker maxdepth)
+excludes=$("$SCRIPTS_DIR/kittpicc-config.sh" picker exclude)
 [ -z "$maxdepth" ] && maxdepth=3
 [ -z "$extensions" ] && extensions="py sh toml conf md lua js ts json yaml yml"
 
 ext_regex=$(echo "$extensions" | tr ' ' '|')
 
-file=$(find "$cwd" -maxdepth "$maxdepth" -type f \
+# Build -not -path exclusion args from space-separated exclude list
+exclude_args=()
+for excl in $excludes; do
+    exclude_args+=(-not -path "*/$excl/*")
+done
+
+file=$(find "$cwd" -maxdepth "$maxdepth" -type f "${exclude_args[@]}" 2>/dev/null \
     | grep -E "\.($ext_regex)$" \
     | sort \
     | fzf --prompt="pick file:  " \
           --height=100% --border=none --layout=reverse \
-          --input-border=rounded --list-border=rounded --preview-border=rounded \
+          --list-border=rounded --preview-border=rounded \
+          --info=hidden \
           --preview 'bat --style=snip --color=always {} 2>/dev/null' \
           --preview-window 'right:60%' \
           --header="↵ create session · esc cancel")

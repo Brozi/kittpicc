@@ -173,6 +173,13 @@ picker)
         in_z && /^maxdepth = / {
             if (f=="maxdepth") { match($0, /= *([0-9]+)/, a); print a[1]; exit }
         }
+        in_z && /^exclude = / {
+            if (f=="exclude") {
+                match($0, /\[([^\]]*)\]/, a)
+                s=a[1]; gsub(/"/, "", s); gsub(/,[ \t]*/, " ", s)
+                gsub(/^[ \t]+|[ \t]+$/, "", s); print s; exit
+            }
+        }
     ' "$TOML" 2>/dev/null
     ;;
 
