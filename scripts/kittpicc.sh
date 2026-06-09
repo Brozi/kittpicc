@@ -5,61 +5,38 @@ SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 KITTPICC_DIR="${KITTPICC_DIR:-$HOME/.config/kittpicc}"
 SESSION_DIR="$KITTPICC_DIR/sessions"
 
-GLYPH_CIRCLE=$(printf '\xef\x84\x91')    # U+F111 nf-fa-circle
-GLYPH_CIRCLE_O=$(printf '\xef\x84\x8c')  # U+F10C nf-fa-circle_o
-ICON_ACTIVE=$'\033[32m'"${GLYPH_CIRCLE}"$'\033[0m'
-ICON_INACTIVE=$'\033[2;37m'"${GLYPH_CIRCLE_O}"$'\033[0m'
-
 find_window() { xdotool search --name "kitty-session-$1" 2>/dev/null | head -n1; }
-
-# Load display names from kittpicc.toml
-declare -A NAMES
-while IFS=$'\t' read -r f n; do NAMES["$f"]="$n"; done \
-    < <("$SCRIPTS_DIR/kittpicc-config.sh" list 2>/dev/null)
-
-active_items=()
-inactive_items=()
-
-for f in "$SESSION_DIR"/*.kitty-session; do
-    [ -f "$f" ] || continue
-    session="${f##*/}"; session="${session%.kitty-session}"
-    label="${NAMES[$session]:-$session}"
-    if [ -n "$(find_window "$session")" ]; then
-        active_items+=("${session}"$'\t'"${ICON_ACTIVE} ${label}")
-    else
-        inactive_items+=("${session}"$'\t'"${ICON_INACTIVE} ${label}")
-    fi
-done
-
-items=("${active_items[@]}" "${inactive_items[@]}")
 
 export LAUNCH_CWD="$PWD"
 
 MODE_FILE=$(mktemp /tmp/kittpicc-mode.XXXXXX)
 echo preview > "$MODE_FILE"
 CONFIRM_FILE=$(mktemp /tmp/kittpicc-confirm.XXXXXX)
-trap "rm -f '$MODE_FILE' '$CONFIRM_FILE'" EXIT INT TERM
+RENAME_TARGET_FILE=$(mktemp /tmp/kittpicc-rename-target.XXXXXX)
+POS_FILE=$(mktemp /tmp/kittpicc-pos.XXXXXX)
+trap "rm -f '$MODE_FILE' '$CONFIRM_FILE' '$RENAME_TARGET_FILE' '$POS_FILE'" EXIT INT TERM
 
-selected=$(printf '%s\n' "${items[@]}" | \
+selected=$("$SCRIPTS_DIR/kittpicc-list.sh" | \
     fzf --ansi --delimiter=$'\t' --with-nth=2 \
         --prompt='⚡  ' \
         --height=100% --border=none --no-sort --layout=reverse \
         --input-border=rounded --list-border=rounded --preview-border=rounded \
-        --header="↵ launch · C-p config preview"$'\n'"C-n new · C-b build · C-d delete"$'\n'"C-/ preview · esc close" \
+        --header="↵ launch · C-p config preview"$'\n'"C-n new · C-b build · C-r rename"$'\n'"C-d delete · C-/ preview · esc close" \
         --color=header:italic \
         --input-label=" session filter " \
         --preview-label=" session preview " \
         --preview "$SCRIPTS_DIR/kittpicc-preview.sh {1}" \
         --preview-window 'right:60%' \
-        --bind 'load:transform(echo "change-preview-window(right:$((FZF_COLUMNS-46)))")' \
+        --bind "load:transform($SCRIPTS_DIR/kittpicc-select.sh '$POS_FILE')" \
         --bind 'resize:transform(echo "change-preview-window(right:$((FZF_COLUMNS-46)))")' \
         --bind 'ctrl-/:change-preview-window(down|hidden|)' \
         --bind "ctrl-p:transform($SCRIPTS_DIR/kittpicc-preview-toggle.sh '$MODE_FILE' '$SESSION_DIR')" \
         --bind "ctrl-n:become($SCRIPTS_DIR/kittpicc-new-from-cwd.sh)" \
         --bind "ctrl-b:transform($SCRIPTS_DIR/kittpicc-build-toggle.sh '$MODE_FILE')" \
-        --bind "ctrl-d:transform($SCRIPTS_DIR/kittpicc-delete.sh {1} '$SESSION_DIR' '$CONFIRM_FILE' '$SCRIPTS_DIR')" \
+        --bind "ctrl-r:transform($SCRIPTS_DIR/kittpicc-rename-toggle.sh '$MODE_FILE' '$RENAME_TARGET_FILE' {1})" \
+        --bind "ctrl-d:transform($SCRIPTS_DIR/kittpicc-delete.sh {1} '$SESSION_DIR' '$CONFIRM_FILE')" \
         --bind "focus:transform($SCRIPTS_DIR/kittpicc-focus.sh {1} '$CONFIRM_FILE')" \
-        --bind "enter:transform($SCRIPTS_DIR/kittpicc-enter.sh '$MODE_FILE' '$SESSION_DIR')")
+        --bind "enter:transform($SCRIPTS_DIR/kittpicc-enter.sh '$MODE_FILE' '$SESSION_DIR' '$RENAME_TARGET_FILE' '$POS_FILE')")
 [ -z "$selected" ] && exit 0
 
 session_name="${selected%%$'\t'*}"
@@ -69,7 +46,6 @@ win_id=$(find_window "$session_name")
 if [ -n "$win_id" ]; then
     xdotool windowactivate --sync "$win_id"
 else
-    # Apply TOML settings (cwd + launch line) to session file before launch
     cwd=$("$SCRIPTS_DIR/kittpicc-config.sh" get "$session_name" cwd)
     program=$("$SCRIPTS_DIR/kittpicc-config.sh" get "$session_name" program)
     args=$("$SCRIPTS_DIR/kittpicc-config.sh" get "$session_name" args)

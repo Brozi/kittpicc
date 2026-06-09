@@ -2,14 +2,15 @@
 # Handles session deletion with a two-step confirmation.
 # First ctrl-d: prompts for confirmation in the header.
 # Second ctrl-d on the same session: deletes the file and reloads the list.
-# Usage: kittpicc-delete.sh <session-name> <session-dir> <confirm-file> <scripts-dir>
+# Usage: kittpicc-delete.sh <session-name> <session-dir> <confirm-file>
+
+SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 session="$1"
 SESSION_DIR="$2"
 CONFIRM_FILE="$3"
-SCRIPTS_DIR="$4"
 
-NORMAL_HEADER="↵ launch · C-p config preview"$'\n'"C-n new · C-d delete"$'\n'"C-/ preview · esc close"
+NORMAL_HEADER="↵ launch · C-p config preview"$'\n'"C-n new · C-b build · C-r rename"$'\n'"C-d delete · C-/ preview · esc close"
 
 win_id=$(xdotool search --name "kitty-session-$session" 2>/dev/null | head -n1)
 if [ -n "$win_id" ]; then

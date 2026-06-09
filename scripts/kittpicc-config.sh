@@ -8,6 +8,7 @@
 #   add <file> <name> [cwd] [program] [args...] — append a new [[session]] block
 #   delete <file>                     — remove a [[session]] block
 #   detect <file> <session-file>      — auto-populate TOML from a saved session file
+#   rename <file> <new-name>          — update the display name of a session
 #   find_by_cwd <path>                — print file key whose cwd matches path
 #   picker <field>                    — print a field from the [picker] section
 
@@ -143,6 +144,17 @@ detect)
     fi
 
     "$0" add "$file" "$display_name" "$cwd" "$program" "${args_array[@]}"
+    ;;
+
+rename)
+    file="$1"; new_name="$2"
+    tmp=$(mktemp)
+    awk -v target="$file" -v newname="$new_name" '
+        /^\[\[session\]\]/ { in_block=0 }
+        /^file = / { match($0, /"([^"]*)"/, a); if (a[1]==target) in_block=1 }
+        in_block && /^name = / { print "name = \"" newname "\""; next }
+        { print }
+    ' "$TOML" > "$tmp" && mv "$tmp" "$TOML"
     ;;
 
 find_by_cwd)

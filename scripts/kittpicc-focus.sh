@@ -14,4 +14,4 @@ else
     action="↵ launch"
 fi
 
-printf "change-header($action · C-p config preview\nC-n new · C-b build · C-d delete\nC-/ preview · esc close)"
+printf "change-header($action · C-p config preview\nC-n new · C-b build · C-r rename\nC-d delete · C-/ preview · esc close)"
