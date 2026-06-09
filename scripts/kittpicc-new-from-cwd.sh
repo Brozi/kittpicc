@@ -69,7 +69,7 @@ file_rel="${file#$cwd/}"
 name=$(basename "$cwd" | tr ' ' '-' | tr -cd '[:alnum:]-_' | tr '[:upper:]' '[:lower:]')
 [ -z "$name" ] && exit 1
 
-display_name=$(basename "$cwd" | tr '-_' ' ' \
+display_name=$(basename "$cwd" | tr '_-' ' ' \
     | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1))substr($i,2)}1')
 
 if [ -f "$SESSION_DIR/$name.kitty-session" ]; then
