@@ -23,7 +23,7 @@ for excl in $excludes; do
 done
 
 file=$(find "$cwd" -maxdepth "$maxdepth" -type f "${exclude_args[@]}" 2>/dev/null \
-    | grep -E "\.($ext_regex)$" \
+    | grep -E "(\.($ext_regex)$|/\.[^/]+$)" \
     | sort \
     | fzf --prompt="pick file:  " \
           --height=100% --border=none --layout=reverse \
