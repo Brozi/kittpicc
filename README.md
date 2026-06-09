@@ -2,7 +2,7 @@
 
 An fzf-based session picker for [kitty](https://sw.kovidgoyal.net/kitty/). Launch, focus, create, and manage named kitty sessions from a single overlay.
 
-![picker screenshot placeholder]
+![kittpicc picker](kittpicc.png)
 
 ## Prerequisites
 
