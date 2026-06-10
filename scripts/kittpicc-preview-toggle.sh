@@ -10,14 +10,14 @@ if [ "$(cat "$MODE_FILE" 2>/dev/null)" = config ]; then
     echo preview > "$MODE_FILE"
     actions="change-preview($SCRIPTS_DIR/kittpicc-preview.sh {1})"
     actions+="+change-preview-label( session preview )"
-    actions+="+change-header(↵ launch · C-p config preview"$'\n'"C-n new · C-b build · C-r rename"$'\n'"C-d delete · C-/ preview · esc close)"
+    actions+="+change-header(↵ launch · C-p config preview"$'\n'"C-n new · C-b build · C-r rename"$'\n'"A-d delete · C-/ preview · esc close)"
     actions+="+change-input-label( session filter )"
     actions+="+change-prompt(⚡  )"
 else
     echo config > "$MODE_FILE"
     actions="change-preview(bat --style=snip --color=always --language=bash $SESSION_DIR/{1}.kitty-session)"
     actions+="+change-preview-label( kitty session config preview )"
-    actions+="+change-header(↵ edit config · C-p session preview"$'\n'"C-n new · C-b build · C-r rename"$'\n'"C-d delete · C-/ preview · esc close)"
+    actions+="+change-header(↵ edit config · C-p session preview"$'\n'"C-n new · C-b build · C-r rename"$'\n'"A-d delete · C-/ preview · esc close)"
     actions+="+change-input-label( session filter )"
     actions+="+change-prompt(⚡  )"
 fi

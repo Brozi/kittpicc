@@ -8,7 +8,7 @@ MODE_FILE="$1"
 
 if [ "$(cat "$MODE_FILE" 2>/dev/null)" = build ]; then
     echo preview > "$MODE_FILE"
-    printf 'change-prompt(⚡  )+change-header(↵ launch · C-p config preview\nC-n new · C-b build · C-r rename\nC-d delete · C-/ preview · esc close)+change-input-label( session filter )+clear-query'
+    printf 'change-prompt(⚡  )+change-header(↵ launch · C-p config preview\nC-n new · C-b build · C-r rename\nA-d delete · C-/ preview · esc close)+change-input-label( session filter )+clear-query'
 else
     echo build > "$MODE_FILE"
     printf 'change-prompt(build session:  )+change-header(type a name · ↵ open builder · C-b cancel\nset up layout in new window · F1 to save)+change-input-label( new session name )+clear-query'

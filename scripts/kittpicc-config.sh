@@ -78,6 +78,9 @@ add)
 delete)
     target="$1"
     tmp=$(mktemp)
+    # Two-pass awk: first pass records all lines and block boundaries,
+    # second pass (in END) reprints everything except the target block
+    # and the blank separator line that precedes it.
     awk -v target="$target" '
         { lines[NR]=$0 }
         /^\[\[session\]\]/ { blocks[++nb]=NR; block_file[nb]="" }
@@ -149,6 +152,8 @@ detect)
 rename)
     file="$1"; new_name="$2"
     tmp=$(mktemp)
+    # in_block is set when we find the target file= line and cleared at the next
+    # [[session]] header, so only the matching block's name= line is replaced.
     awk -v target="$file" -v newname="$new_name" '
         /^\[\[session\]\]/ { in_block=0 }
         /^file = / { match($0, /"([^"]*)"/, a); if (a[1]==target) in_block=1 }
@@ -173,19 +178,19 @@ find_by_cwd)
 picker)
     field="$1"
     awk -v f="$field" '
-        /^\[picker\]/ { in_z=1; next }
-        /^\[/ && !/^\[picker\]/ { in_z=0 }
-        in_z && /^extensions = / {
+        /^\[picker\]/ { in_picker=1; next }
+        /^\[/ && !/^\[picker\]/ { in_picker=0 }
+        in_picker && /^extensions = / {
             if (f=="extensions") {
                 match($0, /\[([^\]]*)\]/, a)
                 s=a[1]; gsub(/"/, "", s); gsub(/,[ \t]*/, " ", s)
                 gsub(/^[ \t]+|[ \t]+$/, "", s); print s; exit
             }
         }
-        in_z && /^maxdepth = / {
+        in_picker && /^maxdepth = / {
             if (f=="maxdepth") { match($0, /= *([0-9]+)/, a); print a[1]; exit }
         }
-        in_z && /^exclude = / {
+        in_picker && /^exclude = / {
             if (f=="exclude") {
                 match($0, /\[([^\]]*)\]/, a)
                 s=a[1]; gsub(/"/, "", s); gsub(/,[ \t]*/, " ", s)

@@ -33,6 +33,8 @@ file=$(find "$cwd" -maxdepth "$maxdepth" -type f "${exclude_args[@]}" 2>/dev/nul
           --preview-window 'right:60%' \
           --header="↵ create session · esc cancel")
 
+# exec replaces this process with a fresh picker so the overlay stays alive
+# when the user cancels the file picker with esc.
 [ -z "$file" ] && exec "$SCRIPTS_DIR/kittpicc.sh"
 
 file_rel="${file#$cwd/}"

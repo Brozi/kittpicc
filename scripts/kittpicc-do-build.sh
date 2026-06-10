@@ -17,8 +17,13 @@ session_file="$SESSION_DIR/$name.kitty-session"
 "$SCRIPTS_DIR/kittpicc-config.sh" add "$name" "$display_name" "" "" 2>/dev/null
 
 (
+    # Poll every 2 s for up to 1 h. Each time the session file is written (F1
+    # pressed), strip absolute vim paths and injected --title flags, then run
+    # detect to sync cwd/program/args into kittpicc.toml. Loop exits early if
+    # the build window is closed before the hour is up.
     last_mtime=""
-    for _ in $(seq 1 1800); do
+    i=0
+    while [ $((i++)) -lt 1800 ]; do
         sleep 2
         xdotool search --name "kitty-build-$name" 2>/dev/null | grep -q . || break
         [ -f "$session_file" ] && [ -s "$session_file" ] || continue
