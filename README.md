@@ -19,7 +19,7 @@ Each session is a persistent `.kitty-session` file — a set of tabs, splits, wo
 ## Installation
 
 ```bash
-git clone https://codeberg.org/patm66/kittpicc.git ~/.local/share/kittpicc
+git clone https://codeberg.org/pat-riot-66/kittpicc.git ~/.local/share/kittpicc
 bash ~/.local/share/kittpicc/install.sh
 ```
 
