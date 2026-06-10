@@ -5,7 +5,7 @@ SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 KITTPICC_DIR="${KITTPICC_DIR:-$HOME/.config/kittpicc}"
 SESSION_DIR="$KITTPICC_DIR/sessions"
 
-find_window() { xdotool search --name "kitty-session-$1" 2>/dev/null | head -n1; }
+find_window() { xdotool search --name "^kitty-session-$1$" 2>/dev/null | head -n1; }
 
 export LAUNCH_CWD="$PWD"
 

@@ -5,7 +5,7 @@
 
 session="$1"
 
-win_id=$(xdotool search --name "kitty-session-$session" 2>/dev/null | head -n1)
+win_id=$(xdotool search --name "^kitty-session-$session$" 2>/dev/null | head -n1)
 if [ -n "$win_id" ]; then
     action="↵ goto"
 else

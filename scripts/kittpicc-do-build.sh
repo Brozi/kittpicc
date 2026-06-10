@@ -25,7 +25,7 @@ session_file="$SESSION_DIR/$name.kitty-session"
     i=0
     while [ $((i++)) -lt 1800 ]; do
         sleep 2
-        xdotool search --name "kitty-build-$name" 2>/dev/null | grep -q . || break
+        xdotool search --name "^kitty-build-$name$" 2>/dev/null | grep -q . || break
         [ -f "$session_file" ] && [ -s "$session_file" ] || continue
         current_mtime=$(stat -c %Y "$session_file" 2>/dev/null)
         [ "$current_mtime" = "$last_mtime" ] && continue

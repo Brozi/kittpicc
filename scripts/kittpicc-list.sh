@@ -10,7 +10,7 @@ GLYPH_CIRCLE_O=$(printf '\xef\x84\x8c')
 ICON_ACTIVE=$'\033[32m'"${GLYPH_CIRCLE}"$'\033[0m'
 ICON_INACTIVE=$'\033[2;37m'"${GLYPH_CIRCLE_O}"$'\033[0m'
 
-find_window() { xdotool search --name "kitty-session-$1" 2>/dev/null | head -n1; }
+find_window() { xdotool search --name "^kitty-session-$1$" 2>/dev/null | head -n1; }
 
 declare -A NAMES
 while IFS=$'\t' read -r f n; do NAMES["$f"]="$n"; done \
