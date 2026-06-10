@@ -6,8 +6,6 @@ Each session is a persistent `.kitty-session` file — a set of tabs, splits, wo
 
 ![kittpicc picker](kittpicc.png)
 
-![kittpicc config preview](kittpicc-config-preview.png)
-
 ## Prerequisites
 
 - [kitty](https://sw.kovidgoyal.net/kitty/) terminal
