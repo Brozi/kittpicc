@@ -24,15 +24,17 @@ exclude = ["OneDrive", "node_modules", ".git", ".cache", ".npm"]
 # defined here, so you can update them in one place without editing session files.
 
 [[session]]
-file = "my-project"          # filename key — matches my-project.kitty-session
-name = "My Project"          # display name shown in the picker
-cwd = "~/Projects/my-project"  # working directory set on launch
+file = "kittpicc-config"     # filename key — matches kittpicc-config.kitty-session
+name = "kittpicc config"     # display name shown in the picker
+cwd = "~/.config/kittpicc"  # working directory set on launch
 program = "nvim"             # program to start in the first window
-args = ["main.py"]           # arguments passed to the program
+args = ["kittpicc.toml"]     # arguments passed to the program
 
-[[session]]
-file = "shell-home"
-name = "Shell (home)"
-cwd = "~"
-program = "zsh"
-args = []
+# Add your own sessions below. Example:
+#
+# [[session]]
+# file = "my-project"
+# name = "My Project"
+# cwd = "~/Projects/my-project"
+# program = "nvim"
+# args = ["main.py"]

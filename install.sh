@@ -30,6 +30,12 @@ else
     echo "Skipped kittpicc.toml (already exists)."
 fi
 
+# Seed the kittpicc-config session so the picker isn't empty on first launch
+if [ ! -f "$KITTPICC_DIR/sessions/kittpicc-config.kitty-session" ]; then
+    cp "$REPO_DIR/templates/kittpicc-config.kitty-session" "$KITTPICC_DIR/sessions/kittpicc-config.kitty-session"
+    echo "Created starter session: kittpicc config (opens kittpicc.toml in nvim)."
+fi
+
 # Make all scripts executable
 chmod +x "$REPO_DIR/scripts/"*.sh
 

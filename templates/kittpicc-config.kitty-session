@@ -1,0 +1,5 @@
+# kittpicc-preview: ~/.config/kittpicc/kittpicc.toml
+
+cd ~/.config/kittpicc
+
+launch nvim kittpicc.toml
