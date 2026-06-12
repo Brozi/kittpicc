@@ -30,6 +30,12 @@ else
     echo "Skipped kittpicc.toml (already exists)."
 fi
 
+# Seed an example session so the picker isn't empty on first launch
+if [ -z "$(ls -A "$KITTPICC_DIR/sessions/" 2>/dev/null)" ]; then
+    cp "$REPO_DIR/examples/home.kitty-session" "$KITTPICC_DIR/sessions/home.kitty-session"
+    echo "Created example session: Home (opens a shell at ~)."
+fi
+
 # Make all scripts executable
 chmod +x "$REPO_DIR/scripts/"*.sh
 
