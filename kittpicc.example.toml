@@ -24,19 +24,15 @@ exclude = ["OneDrive", "node_modules", ".git", ".cache", ".npm"]
 # defined here, so you can update them in one place without editing session files.
 
 [[session]]
-file = "home"                # filename key — matches home.kitty-session in sessions/
-name = "Home"                # display name shown in the picker
-cwd = "~"                    # working directory set on launch
-program = "zsh"              # program to start in the first window
-args = []                    # arguments passed to the program
+file = "my-project"          # filename key — matches my-project.kitty-session
+name = "My Project"          # display name shown in the picker
+cwd = "~/Projects/my-project"  # working directory set on launch
+program = "nvim"             # program to start in the first window
+args = ["main.py"]           # arguments passed to the program
 
-# Add more sessions below. Each [[session]] block maps a .kitty-session file
-# to a display name, working directory, and startup program.
-# Example:
-#
-# [[session]]
-# file = "my-project"
-# name = "My Project"
-# cwd = "~/Projects/my-project"
-# program = "nvim"
-# args = ["main.py"]
+[[session]]
+file = "shell-home"
+name = "Shell (home)"
+cwd = "~"
+program = "zsh"
+args = []
