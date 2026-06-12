@@ -21,7 +21,7 @@ git clone https://codeberg.org/pat-riot-66/kittpicc.git ~/.local/share/kittpicc
 bash ~/.local/share/kittpicc/install.sh
 ```
 
-`install.sh` creates `~/.config/kittpicc/`, symlinks the scripts from `~/.local/share/kittpicc/scripts/`, copies the session template, and seeds a `kittpicc.toml` from the example.
+`install.sh` creates `~/.config/kittpicc/`, symlinks the scripts from `~/.local/share/kittpicc/scripts/`, copies the session template, seeds a `kittpicc.toml` from the example, and adds a starter **kittpicc config** session that opens `kittpicc.toml` in nvim — so the picker isn't empty and the config is one keypress away.
 
 > **Developers:** clone to `~/Projects/kittpicc` instead — `install.sh` works from any location.
 
